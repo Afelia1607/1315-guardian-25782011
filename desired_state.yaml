@@ -1,0 +1,21 @@
+npm_xyz: "011"
+syslog_server: 192.168.10.1
+
+
+guardian:
+  poll_interval: 15
+  max_heal_attempts: 3
+
+
+router_policy:
+  loopback:
+    name: Loopback11
+    ip: 10.11.11.1
+    mask: 255.255.255.255
+    description: PROTECTED_BY_GUARDIAN_011
+
+
+switch_policy:
+  critical_vlan:
+    id: 511
+    name: GUARDIAN_011

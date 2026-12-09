@@ -1,0 +1,28 @@
+all:
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+    ansible_user: admin
+    ansible_password: cisco
+    ansible_become: yes
+    ansible_become_method: enable
+    ansible_become_password: python
+  children:
+    routers:
+      hosts:
+        R1-011:
+          ansible_host: 192.168.10.3
+    switches:
+      hosts:
+        Switch-011:
+          ansible_host: 192.168.10.2
+        S1-011:
+          ansible_host: 192.168.10.4
+        S2-011:
+          ansible_host: 192.168.10.5
+        S3-011:
+          ansible_host: 192.168.10.6
+        S4-011:
+          ansible_host: 192.168.10.7
+        S5-011:
+          ansible_host: 192.168.10.8

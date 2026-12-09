@@ -1,0 +1,68 @@
+- name: Provision Golden State - Routers
+  hosts: routers
+  gather_facts: false
+  vars_files:
+    - desired_state.yaml
+
+
+  handlers:
+    - name: Save Running Config
+      cisco.ios.ios_config:
+        save_when: modified
+
+
+  tasks:
+    - name: Ensure loopback interface is up and configured
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "{{ router_policy.loopback.name }}"
+            enabled: true
+        state: merged
+      notify: Save Running Config
+
+
+    - name: Ensure loopback IP address and description match golden state
+      cisco.ios.ios_config:
+        parents:
+          - "interface {{ router_policy.loopback.name }}"
+        lines:
+          - "ip address {{ router_policy.loopback.ip }} {{ router_policy.loopback.mask }}"
+          - "description {{ router_policy.loopback.description }}"
+      notify: Save Running Config
+
+
+    - name: Ensure syslog server is configured (short form)
+      cisco.ios.ios_config:
+        lines:
+          - "logging host {{ syslog_server }}"
+      notify: Save Running Config
+
+
+- name: Provision Golden State - Switches
+  hosts: switches
+  gather_facts: false
+  vars_files:
+    - desired_state.yaml
+
+
+  handlers:
+    - name: Save Running Config
+      cisco.ios.ios_config:
+        save_when: modified
+
+
+  tasks:
+    - name: Ensure critical VLAN and name exist
+      cisco.ios.ios_config:
+        lines:
+          - "name {{ switch_policy.critical_vlan.name }}"
+        parents:
+          - "vlan {{ switch_policy.critical_vlan.id }}"
+      notify: Save Running Config
+
+
+    - name: Ensure syslog server is configured (short form)
+      cisco.ios.ios_config:
+        lines:
+          - "logging host {{ syslog_server }}"
+      notify: Save Running Config
